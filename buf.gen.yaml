@@ -1,0 +1,19 @@
+version: v1
+plugins:
+  # ---------- Go ----------
+  - plugin: go
+    out: gen/go
+    opt:
+      - paths=source_relative
+
+  - plugin: go-grpc
+    out: gen/go
+    opt:
+      - paths=source_relative
+
+  # ---------- Python ----------
+  - plugin: python
+    out: gen/python
+
+  - plugin: grpc_python
+    out: gen/python

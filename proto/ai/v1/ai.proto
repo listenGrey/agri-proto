@@ -1,0 +1,58 @@
+syntax = "proto3";
+
+package agri.ai.v1;
+
+option go_package = "https://gitea.zfumf.com/DIBD/agri-proto/ai/v1;aiv1";
+
+import "common/status.proto";
+
+// =======================
+// AI Service
+// =======================
+
+service AIService {
+
+  // 文本问答 / 大模型推理
+  rpc AskText(AskTextRequest)
+      returns (AskTextResponse);
+
+  // 语音转文字
+  rpc SpeechToText(SpeechToTextRequest)
+      returns (SpeechToTextResponse);
+
+  // 图片转文字（OCR / 多模态）
+  rpc ImageToText(ImageToTextRequest)
+      returns (ImageToTextResponse);
+}
+
+message AskTextRequest {
+  string prompt = 1;                 // 用户输入
+  map<string, string> context = 2;   // 额外上下文（可选）
+}
+
+message AskTextResponse {
+  agri.common.v1.Status status = 1;
+  string answer = 2;
+}
+
+message SpeechToTextRequest {
+  bytes audio = 1;        // 音频二进制
+  string format = 2;      // wav / mp3 / pcm
+  string language = 3;    // zh-CN / en-US
+}
+
+message SpeechToTextResponse {
+  agri.common.v1.Status status = 1;
+  string text = 2;
+}
+
+message ImageToTextRequest {
+  bytes image = 1;        // 图片二进制
+  string format = 2;      // jpg / png
+  string language = 3;    // 识别语言
+}
+
+message ImageToTextResponse {
+  agri.common.v1.Status status = 1;
+  string text = 2;
+}

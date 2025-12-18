@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package agri.common.v1;
+
+option go_package = "https://gitea.zfumf.com/DIBD/agri-proto/common/v1;commonv1";
+
+message PageRequest {
+  int32 page = 1;
+  int32 page_size = 2;
+}
+
+message PageResponse {
+  int32 page = 1;
+  int32 page_size = 2;
+  int64 total = 3;
+}
