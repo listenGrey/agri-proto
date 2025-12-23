@@ -1,9 +1,13 @@
-version: v1
-name: buf.build/zfmf/DIBD/agri-proto
+version: v1beta1
+name: buf.build/zfmf/agri-proto
+
+build:
+  roots:
+    - proto
 
 lint:
   use:
-    - DEFAULT
+    - STANDARD
 
 breaking:
   use:

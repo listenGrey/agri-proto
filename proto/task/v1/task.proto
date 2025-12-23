@@ -1,7 +1,8 @@
 syntax = "proto3";
 
-package agri.task.v1;
+package task.v1;
 
+/*
 option go_package = "https://gitea.zfumf.com/DIBD/agri-proto/task/v1;taskv1";
 
 import "google/protobuf/timestamp.proto";
@@ -140,3 +141,4 @@ message SubmitTaskResultRequest {
 message SubmitTaskResultResponse {
   Task task = 1;
 }
+ */

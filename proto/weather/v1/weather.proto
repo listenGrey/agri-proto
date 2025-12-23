@@ -1,0 +1,111 @@
+syntax = "proto3";
+
+package weather.v1;
+
+option go_package = "https://gitea.zfumf.com/DIBD/agri-proto/weather/v1;weatherv1";
+
+import "google/protobuf/timestamp.proto";
+
+// =======================
+// Weather Service
+// =======================
+
+service WeatherService {
+
+  // 1. 获取实时天气
+  rpc GetCurrentWeather(GetCurrentWeatherRequest)
+      returns (GetCurrentWeatherResponse);
+
+  // 获取未来 7 天逐日天气预报
+  rpc GetDailyForecast(GetDailyForecastRequest)
+      returns (GetDailyForecastResponse);
+
+  // 3. 获取大灾预警
+  rpc ListDisasterWarnings(ListDisasterWarningsRequest)
+      returns (ListDisasterWarningsResponse);
+
+  // 4. 获取历史积温与积雨 (核心农学功能)
+  rpc GetAccumulatedMetrics(GetAccumulatedMetricsRequest)
+      returns (GetAccumulatedMetricsResponse);
+}
+
+// =======================
+// Requests
+// =======================
+
+message GetCurrentWeatherRequest {
+  double lat = 1;
+  double lon = 2;
+  float temp_adjust = 3;   // 温度修正
+  float rain_scale = 4;    // 降雨修正
+}
+
+message GetDailyForecastRequest {
+  double lat = 1;
+  double lon = 2;
+}
+
+message ListDisasterWarningsRequest {
+  double lat = 1;
+  double lon = 2;
+}
+
+message GetAccumulatedMetricsRequest {
+  double lat = 1;
+  double lon = 2;
+  google.protobuf.Timestamp start_time = 3;
+  google.protobuf.Timestamp end_time = 4;
+}
+
+// =======================
+// Responses
+// =======================
+
+message GetCurrentWeatherResponse {
+  google.protobuf.Timestamp time = 1;
+  float temperature_2m = 2;
+  int32 relative_humidity_2m = 3;
+  float apparent_temperature = 4;
+  float precipitation = 5;
+  float rain = 6;
+  int32 weather_code = 7;
+  int32 cloud_cover = 8;
+  float surface_pressure = 9;
+  float wind_speed_10m = 10;
+  int32 wind_direction_10m = 11;
+  int32 is_day = 12;
+}
+
+message ForecastDaily {
+  google.protobuf.Timestamp date = 1;
+  float t_max = 2;
+  float t_min = 3;
+  float rain = 4;
+  float wind_max = 5;
+  string weather_desc = 6;
+  int32 weather_code = 7;
+}
+
+message GetDailyForecastResponse {
+  repeated ForecastDaily data = 1;
+}
+
+message DisasterWarning {
+  google.protobuf.Timestamp date = 1;
+  string level = 2;
+  string type = 3;
+  string message = 4;
+  float value = 5;
+}
+
+message ListDisasterWarningsResponse {
+  repeated DisasterWarning warnings = 1;
+}
+
+message GetAccumulatedMetricsResponse {
+  float total_accumulated_temp = 1;
+  float total_rainfall_mm = 2;
+  float avg_daily_temp = 3;
+  int32 total_days = 4;
+  int32 effective_growth_days = 5;
+}
