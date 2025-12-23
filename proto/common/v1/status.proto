@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package common.v1;
 
-option go_package = "https://gitea.zfumf.com/DIBD/agri-proto/common/v1;commonv1";
+option go_package = "common/v1;commonv1";
 
 message Status {
   int32 code = 1;        // 0 = OK, 非 0 = 业务错误码

@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package weather.v1;
 
-option go_package = "https://gitea.zfumf.com/DIBD/agri-proto/weather/v1;weatherv1";
+option go_package = "weather/v1;weatherv1";
 
 import "google/protobuf/timestamp.proto";
 
